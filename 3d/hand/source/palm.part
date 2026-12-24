@@ -18,11 +18,28 @@ part "Palm" {
 
   // One hand-shaped outline: heel of the thumb, curved outer edge, stepped knuckle line.
   sketch body_plan on xz {
-    outline = polygon([[-82, 0], [37.5, 0], [43, 12], [47, 40], [45, 66], [39, k_pinky - 9], [20, k_pinky - 9], [20, k_ring - 9], [0, k_ring - 9], [0, k_middle - 9], [-20, k_middle - 9], [-20, k_index - 9], [-39, k_index - 9], [-41.5, 66], [-41, 40], [-43.5, 22], [-82, 22]], corner: [10, 6, 14, 30, 16, 2, 0, 0, 0, 0, 0, 0, 3, 14, 12, 0, 5])
+    outline = polygon([[-76, -22], [-34.5, -22], [-34.5, 0], [33, 0], [40, 10], [47, 40], [45, 66], [39, k_pinky - 9], [20, k_pinky - 9], [20, k_ring - 9], [0, k_ring - 9], [0, k_middle - 9], [-20, k_middle - 9], [-20, k_index - 9], [-39, k_index - 9], [-39.2, 74], [-40, 36], [-40, 0], [-76, 0]], corner: [7, 3, 0, 4, 12, 30, 16, 2, 0, 0, 0, 0, 0, 0, 3, 14, 0, 0, 4])
   }
   body = extrude(body_plan, 15, both: true)
   // Soft edges front and back.
   soft = fillet(edges(body.end, body.sides) + edges(body.start, body.sides), 1.5)
+
+  // One smooth skin over the frame: thumb muscle, heel of the hand and a rounded back.
+  flesh = sculpt([
+    limb([[-22, -6, 8], [-31, -7, 22], [-37, -5, 44]], d: [[24, 18, 22], [22, 19, 26], [9, 9, 14]]),
+    limb([[-33, -5, -4], [-48, -3, -12], [-68, -1, -12]], d: [[16, 20, 16], [18, 18, 18], [12, 14, 14]]),
+    limb([[31, -4, 9], [36, -5, 30], [35, -3, 60]], d: [[18, 13, 18], [19, 14, 24], [9, 8, 14]]),
+    limb([[-6, 3, 18], [-2, 3, 50], [0, 3, 80]], d: [[52, 11, 30], [62, 10, 30], [54, 9, 20]])
+  ], blend: 8, detail: 0.8)
+  // The wrist below the palm stays inside the forearm.
+  sketch under_plan on xz { under = rect(110, 40, center: [20.5, -20]) }
+  under = cut(under_plan)
+  // Room above the swivel servo for the wedge to turn.
+  sketch swing_plan on xy(34) { turn_circle = circle(r: 22.8, center: [-61, 0]) }
+  swing_room = cut(swing_plan, depth: 34)
+  // Straight path for dropping the servo in.
+  sketch drop_plan on xy(74) { column = rect(34, 13.4, center: [-55.55, 0]) }
+  drop_room = cut(drop_plan, depth: 74.2)
 
   // Index knuckle.
   sketch fork_index_plan on xz { tine = rect(18.4, 19.5, center: [-30, k_index - 2.25], corner: 1) }
@@ -120,18 +137,21 @@ part "Palm" {
   string_ring = cut(along: [[10, -4, k_ring + 2], [10, -4, k_ring - 14], [6, -4, 0], [6, -4, -4]], d: 2.6, bend: 6)
   string_pinky = cut(along: [[30, -4, k_pinky + 2], [30, -4, k_pinky - 14], [17, -4, 0], [17, -4, -4]], d: 2.6, bend: 6)
 
+  // The thumb's line runs down through the thumb muscle into the forearm.
+  string_thumb = cut(along: [[-46, -11, 34], [-32, -11, 10], [-11, -11, 0], [-11, -11, -6]], d: 2.6, bend: 6)
+
   // Two tabs that drop into the forearm box and take a cross pin.
-  sketch tab_plan on xy { tabs = repeat(rect(8, 8), at: [[-33, 2], [33, 2]]) }
+  sketch tab_plan on xy { tabs = repeat(rect(8, 8), at: [[-24, 2], [24, 2]]) }
   tabs = extrude(tab_plan, 9, down: true)
-  sketch tab_pin_plan on xz { bores = repeat(circle(d: 1.9), at: [[-33, -6.5], [33, -6.5]]) }
+  sketch tab_pin_plan on xz { bores = repeat(circle(d: 1.9), at: [[-24, -6.5], [24, -6.5]]) }
   tab_pins = cut(tab_pin_plan)
 
   // Thumb swivel servo drops in from the top; its ears screw down.
-  sketch thumb_window on xy(22) { body = rect(23.3, 12.8, center: [-61.55, 0]) }
+  sketch thumb_window on xy(0.5) { body = rect(23.3, 12.8, center: [-55.55, 0]) }
   servo_window = cut(thumb_window, depth: 20)
-  sketch ear_plan on xy(22) { holes = circle(d: 1.7, center: [-75.45, 0]) + circle(d: 1.7, center: [-47.65, 0]) }
+  sketch ear_plan on xy(0.5) { holes = circle(d: 1.7, center: [-69.45, 0]) + circle(d: 1.7, center: [-41.65, 0]) }
   ear_screws = cut(ear_plan, depth: 7)
-  sketch wire_plan on xz { slit = rect(6, 8, center: [-52, 4]) }
+  sketch wire_plan on xz { slit = rect(6, 8, center: [-48, -18]) }
   wire_exit = cut(wire_plan, depth: 8)
 
   frame hinge_index = place(origin: [-30, 0, k_index], z: [1, 0, 0], x: [0, 1, 0])
@@ -142,10 +162,7 @@ part "Palm" {
   frame pin_middle = place(origin: [-10, 0, k_middle], z: [1, 0, 0], x: [0, 1, 0])
   frame pin_ring = place(origin: [10, 0, k_ring], z: [1, 0, 0], x: [0, 1, 0])
   frame pin_pinky = place(origin: [30, 0, k_pinky], z: [1, 0, 0], x: [0, 1, 0])
-  frame thumb_seat = place(origin: [-67, 0, 24.5], z: [0, 0, 1], x: [1, 0, 0])
-  // Where the two fleshy pads are glued on the front.
-  frame thenar_seat = place(origin: [-36, -7.5, 16], z: [0, -1, 0], x: [1, 0, 0])
-  frame heel_seat = place(origin: [31, -7.5, 17], z: [0, -1, 0], x: [1, 0, 0])
+  frame thumb_seat = place(origin: [-61, 0, 2.5], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Lies on its front face.
   frame print_bed = place(origin: [-20, -7.5, 30], z: [0, -1, 0], x: [1, 0, 0])

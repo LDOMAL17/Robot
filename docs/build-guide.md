@@ -11,7 +11,7 @@
 5 fingers + **thumb rotation** (swings the thumb across the palm). Wrist twist later with a stronger servo.
 
 ## Printed hand
-Print files are in `3d/hand/`: `hand-plate-1.3mf`, `hand-plate-2.3mf` and `hand-plate-3.3mf`. Turn supports on for the palm (plate 1) and add an 8 mm brim to the finger pieces. About 272 g of PLA plus supports. CAD source is in `3d/hand/source/`.
+Print files are in `3d/hand/`: `hand-plate-1.3mf`, `hand-plate-2.3mf` and `hand-plate-3.3mf`. Use tree supports and a brim for the sculpted palm (plate 1), and an 8 mm brim on the finger pieces. About 300 g of PLA plus supports. CAD source is in `3d/hand/source/`.
 
 ## Power
 - Battery 7.4 V 2S LiPo -> switch -> **5 V buck converter, >=5 A** -> servo rail. Set 5.0 V with a multimeter first.
@@ -76,9 +76,10 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 - BEFORE it goes in: fit and screw the horn, then turn it toward the back.
 - Slide it in from the side, then turn the horn up.
 
-### 6. Glue on the two palm pads
-- Glue the wide pad at the base of the thumb and the narrow one on the pinky side.
-- Both go on the front, the side with the string grooves showing on the fingers.
+### 6. Fit the thumb servo
+- It goes in the bottom wall of the box, like the middle servo.
+- Line tied to the horn's end hole first.
+- After the servo is in, push the horn on pointing up.
 
 ### 7. Seat the palm on the box
 - Push the two tabs through the slots in the deck.
@@ -120,13 +121,13 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 - With the swivel servo at rest, the thumb must lean straight out to the side.
 - Push the horn on, then screw it through the hole in the wedge.
 
-### 17. Glue the thumb tower on
-- Sit the tower flat on the sloped face, string side to the front.
+### 17. Glue the thumb base on
+- Sit the thumb base piece flat on the sloped face, string hole to the front.
 - Use superglue and let it set fully.
 
 ### 18. Finish the thumb
-- Fit the thumb servo and horn like your first finger.
-- Then pin on the thumb's two pieces.
+- Pin on the thumb's two pieces with filament.
+- Pin one more short piece through the base piece's back for the rubber band.
 
 ### 19. Hook the rubber bands
 - One band per finger: loop it on the fingertip pin, lay it in the back groove.
@@ -137,6 +138,7 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 ### 20. String the fingers
 - Feed each line from its horn up through the palm and out at the fingertip.
 - Horn up, finger straight: pull out the slack and tie it round a 4 mm filament scrap.
+- Thumb line: from its servo up into the hole under the thumb muscle, out at the top, into the front of the thumb base.
 
 ### 21. Wire the power
 - Battery, then 5 A fuse, then switch, then buck converter.
@@ -161,3 +163,4 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 - Then set CALIBRATE = false and upload.
 - Swivel: rest is 90, closed is 145 (or 35 if it swings the wrong way).
 - Do not swing it further, or the thumb can snag the index finger.
+

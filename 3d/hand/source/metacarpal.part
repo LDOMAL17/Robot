@@ -1,0 +1,61 @@
+partdown 2
+part "Thumb base piece" {
+  material "PLA"
+  color "#f1f0ec"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param long: length = 34 in 30..46 "Hinge to hinge"
+  param width: length = 20 in 18..22 "Width"
+  param next_fold: angle = 90 in 45..90 "Fold at the upper hinge"
+
+  // Shared by every joint, so the pieces fit each other.
+  let deep = 15
+  let r = deep / 2
+  let gap = 0.5
+  let tongue = 8
+  let slot = tongue + 0.6
+
+  // Rounded bar that everything else is carved from.
+  sketch bar_plan on xy(0) { outline = rect(width, deep, corner: [6, 6, 2.5, 2.5]) }
+  bar = extrude(bar_plan, long + r)
+
+  // Fork cheeks: round over the hinge, with a ledge at the back as the stop.
+  sketch cheek_plan on yz {
+    above = polygon([[r + 1, long], [0, long], [-r - 0.3, long - (r + 0.3) * tan(next_fold / 2)], [-r - 0.3, long + r + 2], [r + 1, long + r + 2]])
+    round_end = circle(r: r, center: [0, long])
+    ledge = rect(r + 2, 5.5, center: [r / 2 + 1, long + 2.75])
+    waste = above - round_end - ledge
+  }
+  cheek_shape = cut(cheek_plan)
+
+  // Slot for the next piece's tongue.
+  sketch slot_plan on yz {
+    round_floor = circle(r: r + gap, center: [0, long])
+    open_top = rect(deep + 4, r + 4, center: [0, long + (r + 4) / 2])
+    // Squares off the back, which would else end in a knife edge.
+    back_step = rect(4, 8, center: [7.6, long - 1.7])
+    waste = round_floor + open_top + back_step
+  }
+  fork_slot = cut(slot_plan, depth: slot, both: true)
+
+  // why: 1.9 grips a 1.75 filament pin, since printed holes come out small.
+  sketch pin_plan on yz { bore = circle(d: 1.9, center: [0, long]) }
+  pin_hole = cut(pin_plan)
+  sketch cap_plan on yz(width / 2) { ring = circle(d: 6, center: [0, long]) }
+  right_cap = cut(cap_plan, depth: 0.8)
+  left_cap = mirror(right_cap, across: yz)
+  frame next_hinge = place(origin: [0, 0, long], z: [1, 0, 0], x: [0, 1, 0])
+
+  // why: the line comes in at the front, above the glued end.
+  line = cut(along: [[0, -11, 3], [0, -4, 14], [0, -4, long + r + 2]], d: 2.4, bend: 5)
+  // Pin that anchors the thumb's rubber band.
+  sketch band_plan on yz { open = rect(4, 16, center: [6.5, long - 8]) }
+  band_groove = cut(band_plan, depth: 5, both: true)
+  sketch band_pin_plan on yz { bore = circle(d: 1.9, center: [5, long - 12]) }
+  band_pin_hole = cut(band_pin_plan)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+
+  // Lies on its back, so the layers run along the finger and nothing needs supports.
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

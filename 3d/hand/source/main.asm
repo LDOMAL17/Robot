@@ -1,8 +1,6 @@
 partdown 2
 assembly "Five-finger robot hand" {
   use palm = part("palm.part")
-  use thenar = part("thenar.part")
-  use heel = part("heel.part")
   use forearm = part("forearm.part")
 
   use index_low = part("proximal.part", long: 40, width: 18)
@@ -21,7 +19,7 @@ assembly "Five-finger robot hand" {
   use swivel_servo = part("servo.part")
   use swivel_horn = part("horn.part")
   use swivel = part("swivel.part")
-  use thumb = part("thumb_tower.part")
+  use thumb = part("metacarpal.part", long: 34)
   use thumb_servo = part("servo.part")
   use thumb_horn = part("horn.part")
   use thumb_low = part("proximal.part", long: 32, width: 19)
@@ -42,8 +40,6 @@ assembly "Five-finger robot hand" {
   use pinky_pin = part("pin.part", long: 18.4)
   use cover = part("cover.part")
 
-  joint thenar_on = fixed(palm.thenar_seat, thenar.back, same_way: true)
-  joint heel_on = fixed(palm.heel_seat, heel.back, same_way: true)
   joint box_on = fixed(palm.base, forearm.top, same_way: true)
 
   joint index_knuckle = revolute(palm.hinge_index, index_low.hinge, same_way: true, limit: 0..90 deg, at: 0 deg)
@@ -63,7 +59,7 @@ assembly "Five-finger robot hand" {
   joint thumb_turn = revolute(swivel_servo.drive, swivel_horn.seat, same_way: true, limit: 0..90 deg, at: 20 deg)
   joint swivel_on = fixed(swivel_horn.seat, swivel.horn, same_way: true, offset_a: place(origin: [0, 0, 2], z: [0, 0, 1]))
   joint tower_on = fixed(swivel.top, thumb.foot, same_way: true)
-  joint curl_mount = fixed(thumb.servo_seat, thumb_servo.seat, same_way: true)
+  joint curl_mount = fixed(forearm.thumb_seat, thumb_servo.seat, same_way: true)
   joint thumb_pull = revolute(thumb_servo.drive, thumb_horn.seat, same_way: true, limit: -30..90 deg, at: 90 deg)
   joint thumb_knuckle = revolute(thumb.next_hinge, thumb_low.hinge, same_way: true, limit: 0..90 deg, at: 0 deg)
   joint thumb_end = revolute(thumb_low.next_hinge, thumb_tip.hinge, same_way: true, limit: 0..60 deg, at: 0 deg)

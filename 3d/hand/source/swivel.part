@@ -1,16 +1,16 @@
 partdown 2
 part "Thumb swivel wedge" {
   material "PLA"
-  color "#d9793f"
+  color "#f1f0ec"
   made by print(walls: 4, infill: 50)
   or made by print(process: "SLS"), material "PA12"
 
-  param tilt: angle = 35 in 25..45 "Thumb lean"
+  param tilt: angle = 32 in 25..45 "Thumb lean"
 
   // why: the lean is what turns a spin into the thumb swinging across the palm.
-  let rise = 24 * tan(tilt)
-  sketch side on xz { wedge = polygon([[-12, 0], [18, 0], [18, 6 + rise], [12, 6 + rise], [-12, 6]]) }
-  body = extrude(side, 28, both: true)
+  let rise = 18 * tan(tilt)
+  sketch side on xz { wedge = polygon([[-10, 0], [18, 0], [18, 6 + rise], [8, 6 + rise], [-10, 6]]) }
+  body = extrude(side, 20, both: true)
 
   // Pocket for the one-arm horn, which is glued in.
   sketch hub_plan on xy(2.2) { hub = circle(d: 7.4) }
@@ -22,6 +22,6 @@ part "Thumb swivel wedge" {
   screw_access = cut(screw_plan)
 
   frame horn = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame top = place(origin: [0, 0, 6 + rise / 2], z: [-sin(tilt), 0, cos(tilt)], x: [cos(tilt), 0, sin(tilt)])
+  frame top = place(origin: [-1, 0, 6 + rise / 2], z: [-sin(tilt), 0, cos(tilt)], x: [cos(tilt), 0, sin(tilt)])
   frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
 }
