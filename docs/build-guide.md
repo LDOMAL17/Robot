@@ -11,7 +11,7 @@
 5 fingers + **thumb rotation** (swings the thumb across the palm). Wrist twist later with a stronger servo.
 
 ## Printed hand
-Print files are in `3d/hand/`: `hand-plate-1.3mf` (palm, servo box, thumb parts, thumb pad; supports on for the palm) and `hand-plate-2.3mf` (finger pieces, pinky side pad and forearm cover; add an 8 mm brim). About 235 g of PLA plus supports. CAD source is in `3d/hand/source/`.
+Print files are in `3d/hand/`: `hand-plate-1.3mf`, `hand-plate-2.3mf` and `hand-plate-3.3mf`. Turn supports on for the palm (plate 1) and add an 8 mm brim to the finger pieces. About 272 g of PLA plus supports. CAD source is in `3d/hand/source/`.
 
 ## Power
 - Battery 7.4 V 2S LiPo -> switch -> **5 V buck converter, >=5 A** -> servo rail. Set 5.0 V with a multimeter first.

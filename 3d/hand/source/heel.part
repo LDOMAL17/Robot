@@ -6,7 +6,7 @@ part "Pinky side pad" {
   or made by print(process: "SLS"), material "PA12"
 
   // Soft domed pad, like the muscle under the skin. Prints flat, then glues on.
-  sketch plan on xy { shape = polygon([[-8, -15], [6, -14], [10.5, 5], [7, 26], [-2, 22], [-10, -7]], corner: [6, 8, 14, 5, 7, 7]) }
+  sketch plan on xy { shape = polygon([[-9, -14], [6, -13], [14, 13], [11, 37], [0, 33], [-11, -3]], corner: [6, 8, 16, 6, 8, 8]) }
   body = extrude(plan, 5)
   soft = fillet(edges(body.end, body.sides), 4.2)
 

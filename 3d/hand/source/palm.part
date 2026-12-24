@@ -6,10 +6,10 @@ part "Palm" {
   or made by print(process: "SLS"), material "PA12"
 
   // Knuckles sit in an arc, as on a real hand: middle highest, pinky lowest.
-  param k_index: length = 62 in 58..66 "Index knuckle height"
-  param k_middle: length = 66 in 62..70 "Middle knuckle height"
-  param k_ring: length = 63 in 59..67 "Ring knuckle height"
-  param k_pinky: length = 56 in 52..60 "Pinky knuckle height"
+  param k_index: length = 100 in 90..110 "Index knuckle height"
+  param k_middle: length = 104 in 94..114 "Middle knuckle height"
+  param k_ring: length = 100 in 90..110 "Ring knuckle height"
+  param k_pinky: length = 90 in 80..100 "Pinky knuckle height"
 
   // Same joint sizes as the working finger.
   let r = 7.5
@@ -18,7 +18,7 @@ part "Palm" {
 
   // One hand-shaped outline: heel of the thumb, curved outer edge, stepped knuckle line.
   sketch body_plan on xz {
-    outline = polygon([[-82, 0], [37.5, 0], [43.5, 16], [42.5, 33], [39, k_pinky - 9], [20, k_pinky - 9], [20, k_ring - 9], [0, k_ring - 9], [0, k_middle - 9], [-20, k_middle - 9], [-20, k_index - 9], [-39, k_index - 9], [-39, 38], [-43.5, 22], [-82, 22]], corner: [10, 6, 12, 12, 2, 0, 0, 0, 0, 0, 0, 3, 8, 4, 5])
+    outline = polygon([[-82, 0], [37.5, 0], [43, 12], [47, 40], [45, 66], [39, k_pinky - 9], [20, k_pinky - 9], [20, k_ring - 9], [0, k_ring - 9], [0, k_middle - 9], [-20, k_middle - 9], [-20, k_index - 9], [-39, k_index - 9], [-41.5, 66], [-41, 40], [-43.5, 22], [-82, 22]], corner: [10, 6, 14, 30, 16, 2, 0, 0, 0, 0, 0, 0, 3, 14, 12, 0, 5])
   }
   body = extrude(body_plan, 15, both: true)
   // Soft edges front and back.
