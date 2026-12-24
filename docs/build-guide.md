@@ -11,7 +11,7 @@
 5 fingers + **thumb rotation** (swings the thumb across the palm). Wrist twist later with a stronger servo.
 
 ## Printed hand
-Print files are in `3d/hand/`: `hand-plate-1.3mf`, `hand-plate-2.3mf` and `hand-plate-3.3mf`. Use tree supports and a brim for the sculpted palm (plate 1), and an 8 mm brim on the finger pieces. About 300 g of PLA plus supports. CAD source is in `3d/hand/source/`.
+Print files are in `3d/hand/`: `hand-plate-1.3mf`, `hand-plate-2.3mf` and `hand-plate-3.3mf`. Use tree supports and a brim for the sculpted palm (plate 1), and an 8 mm brim on the finger pieces. About 320 g of PLA plus supports. CAD source is in `3d/hand/source/`.
 
 ## Power
 - Battery 7.4 V 2S LiPo -> switch -> **5 V buck converter, >=5 A** -> servo rail. Set 5.0 V with a multimeter first.
@@ -87,7 +87,7 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 
 ### 8. Pin the middle and ring pieces first
 - Band grooves face the back.
-- Cut four 18.4 mm lengths of filament.
+- Cut four 21 mm lengths of filament.
 - Push one in through the small side hole of the neighbor's fork, then nudge it home with a spare bit.
 - Middle goes in from the index side, ring from the pinky side.
 
@@ -115,7 +115,7 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 - Run its wire out the back slot and screw the ears down.
 
 ### 15. Glue the horn into the wedge
-- Glue a one-arm horn into the pocket under the orange wedge.
+- Glue a one-arm horn into the pocket under the wedge.
 
 ### 16. Screw the wedge on
 - With the swivel servo at rest, the thumb must lean straight out to the side.

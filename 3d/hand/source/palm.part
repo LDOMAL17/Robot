@@ -6,10 +6,10 @@ part "Palm" {
   or made by print(process: "SLS"), material "PA12"
 
   // Knuckles sit in an arc, as on a real hand: middle highest, pinky lowest.
-  param k_index: length = 100 in 90..110 "Index knuckle height"
-  param k_middle: length = 104 in 94..114 "Middle knuckle height"
-  param k_ring: length = 100 in 90..110 "Ring knuckle height"
-  param k_pinky: length = 90 in 80..100 "Pinky knuckle height"
+  param k_index: length = 97 in 90..110 "Index knuckle height"
+  param k_middle: length = 101 in 94..114 "Middle knuckle height"
+  param k_ring: length = 97 in 90..110 "Ring knuckle height"
+  param k_pinky: length = 87 in 80..100 "Pinky knuckle height"
 
   // Same joint sizes as the working finger.
   let r = 7.5
@@ -18,7 +18,7 @@ part "Palm" {
 
   // One hand-shaped outline: heel of the thumb, curved outer edge, stepped knuckle line.
   sketch body_plan on xz {
-    outline = polygon([[-76, -22], [-34.5, -22], [-34.5, 0], [33, 0], [40, 10], [47, 40], [45, 66], [39, k_pinky - 9], [20, k_pinky - 9], [20, k_ring - 9], [0, k_ring - 9], [0, k_middle - 9], [-20, k_middle - 9], [-20, k_index - 9], [-39, k_index - 9], [-39.2, 74], [-40, 36], [-40, 0], [-76, 0]], corner: [7, 3, 0, 4, 12, 30, 16, 2, 0, 0, 0, 0, 0, 0, 3, 14, 0, 0, 4])
+    outline = polygon([[-82.5, -22], [-34.5, -22], [-34.5, 0], [38, 0], [46, 10], [54, 40], [52, 66], [45, k_pinky - 9], [23, k_pinky - 9], [23, k_ring - 9], [0, k_ring - 9], [0, k_middle - 9], [-23, k_middle - 9], [-23, k_index - 9], [-45, k_index - 9], [-44, 74], [-40, 36], [-40, 0], [-82.5, 0]], corner: [7, 3, 0, 4, 12, 30, 16, 2, 0, 0, 0, 0, 0, 0, 3, 14, 0, 0, 4])
   }
   body = extrude(body_plan, 15, both: true)
   // Soft edges front and back.
@@ -26,119 +26,119 @@ part "Palm" {
 
   // One smooth skin over the frame: thumb muscle, heel of the hand and a rounded back.
   flesh = sculpt([
-    limb([[-22, -6, 8], [-31, -7, 22], [-37, -5, 44]], d: [[24, 18, 22], [22, 19, 26], [9, 9, 14]]),
-    limb([[-33, -5, -4], [-48, -3, -12], [-68, -1, -12]], d: [[16, 20, 16], [18, 18, 18], [12, 14, 14]]),
-    limb([[31, -4, 9], [36, -5, 30], [35, -3, 60]], d: [[18, 13, 18], [19, 14, 24], [9, 8, 14]]),
-    limb([[-6, 3, 18], [-2, 3, 50], [0, 3, 80]], d: [[52, 11, 30], [62, 10, 30], [54, 9, 20]])
+    limb([[-22, -6, 8], [-33, -7, 22], [-41, -5, 44]], d: [[24, 18, 22], [22, 19, 26], [9, 9, 14]]),
+    limb([[-33, -5, -4], [-54.5, -3, -12], [-74.5, -1, -12]], d: [[16, 20, 16], [18, 18, 18], [12, 14, 14]]),
+    limb([[36, -4, 9], [42, -5, 30], [41, -3, 60]], d: [[18, 13, 18], [19, 14, 24], [9, 8, 14]]),
+    limb([[-6, 3, 18], [-2, 3, 50], [0, 3, 80]], d: [[60, 11, 30], [72, 10, 30], [62, 9, 20]])
   ], blend: 8, detail: 0.8)
   // The wrist below the palm stays inside the forearm.
   sketch under_plan on xz { under = rect(110, 40, center: [20.5, -20]) }
   under = cut(under_plan)
   // Room above the swivel servo for the wedge to turn.
-  sketch swing_plan on xy(34) { turn_circle = circle(r: 22.8, center: [-61, 0]) }
+  sketch swing_plan on xy(34) { turn_circle = circle(r: 22.8, center: [-67.5, 0]) }
   swing_room = cut(swing_plan, depth: 34)
   // Straight path for dropping the servo in.
-  sketch drop_plan on xy(74) { column = rect(34, 13.4, center: [-55.55, 0]) }
+  sketch drop_plan on xy(74) { column = rect(34, 13.4, center: [-62.05, 0]) }
   drop_room = cut(drop_plan, depth: 74.2)
 
   // Index knuckle.
-  sketch fork_index_plan on xz { tine = rect(18.4, 19.5, center: [-30, k_index - 2.25], corner: 1) }
+  sketch fork_index_plan on xz { tine = rect(21, 19.5, center: [-34.5, k_index - 2.25], corner: 1) }
   fork_index = extrude(fork_index_plan, 15, both: true)
-  sketch ledge_index_plan on yz(-30) { ridge = polygon([[7, k_index - 22], [13.5, k_index - 14], [13.5, k_index - 4], [7, k_index - 4]]) }
-  ledge_index = extrude(ledge_index_plan, 19.6, both: true)
-  sketch notch_index_plan on xy(k_index - 3) { nick = rect(5, 8, center: [-30, 11]) }
+  sketch ledge_index_plan on yz(-34.5) { ridge = polygon([[7, k_index - 22], [13.5, k_index - 14], [13.5, k_index - 4], [7, k_index - 4]]) }
+  ledge_index = extrude(ledge_index_plan, 22.4, both: true)
+  sketch notch_index_plan on xy(k_index - 3) { nick = rect(5, 8, center: [-34.5, 11]) }
   notch_index = cut(notch_index_plan, depth: 16)
-  sketch band_index_plan on yz(-30) { bore = circle(d: 1.9, center: [10.5, k_index - 9]) }
+  sketch band_index_plan on yz(-34.5) { bore = circle(d: 1.9, center: [10.5, k_index - 9]) }
   band_hole_index = cut(band_index_plan)
-  sketch cheek_index_plan on yz(-30) {
+  sketch cheek_index_plan on yz(-34.5) {
     above = polygon([[r + 1, k_index], [0, k_index], [-r - 0.3, k_index - r - 0.3], [-r - 0.3, k_index + r + 2], [r + 1, k_index + r + 2]])
     round_end = circle(r: r, center: [0, k_index])
     stop = rect(r + 2, 5.5, center: [r / 2 + 1, k_index + 2.75])
     waste = above - round_end - stop
   }
-  cheeks_index = cut(cheek_index_plan, depth: 19.6, both: true)
-  sketch slot_index_plan on xz { gap_cut = rect(slot, 24, center: [-30, k_index + 4]) }
+  cheeks_index = cut(cheek_index_plan, depth: 22.4, both: true)
+  sketch slot_index_plan on xz { gap_cut = rect(slot, 24, center: [-34.5, k_index + 4]) }
   slot_index = cut(slot_index_plan)
-  sketch pin_index_plan on yz(-30) { bore = circle(d: 1.9, center: [0, k_index]) }
-  pin_hole_index = cut(pin_index_plan, depth: 19.6, both: true)
+  sketch pin_index_plan on yz(-34.5) { bore = circle(d: 1.9, center: [0, k_index]) }
+  pin_hole_index = cut(pin_index_plan, depth: 22.4, both: true)
 
   // Middle knuckle.
-  sketch fork_middle_plan on xz { tine = rect(18.4, 19.5, center: [-10, k_middle - 2.25], corner: 1) }
+  sketch fork_middle_plan on xz { tine = rect(21, 19.5, center: [-11.5, k_middle - 2.25], corner: 1) }
   fork_middle = extrude(fork_middle_plan, 15, both: true)
-  sketch ledge_middle_plan on yz(-10) { ridge = polygon([[7, k_middle - 22], [13.5, k_middle - 14], [13.5, k_middle - 4], [7, k_middle - 4]]) }
-  ledge_middle = extrude(ledge_middle_plan, 19.6, both: true)
-  sketch notch_middle_plan on xy(k_middle - 3) { nick = rect(5, 8, center: [-10, 11]) }
+  sketch ledge_middle_plan on yz(-11.5) { ridge = polygon([[7, k_middle - 22], [13.5, k_middle - 14], [13.5, k_middle - 4], [7, k_middle - 4]]) }
+  ledge_middle = extrude(ledge_middle_plan, 22.4, both: true)
+  sketch notch_middle_plan on xy(k_middle - 3) { nick = rect(5, 8, center: [-11.5, 11]) }
   notch_middle = cut(notch_middle_plan, depth: 16)
-  sketch band_middle_plan on yz(-10) { bore = circle(d: 1.9, center: [10.5, k_middle - 9]) }
+  sketch band_middle_plan on yz(-11.5) { bore = circle(d: 1.9, center: [10.5, k_middle - 9]) }
   band_hole_middle = cut(band_middle_plan)
-  sketch cheek_middle_plan on yz(-10) {
+  sketch cheek_middle_plan on yz(-11.5) {
     above = polygon([[r + 1, k_middle], [0, k_middle], [-r - 0.3, k_middle - r - 0.3], [-r - 0.3, k_middle + r + 2], [r + 1, k_middle + r + 2]])
     round_end = circle(r: r, center: [0, k_middle])
     stop = rect(r + 2, 5.5, center: [r / 2 + 1, k_middle + 2.75])
     waste = above - round_end - stop
   }
-  cheeks_middle = cut(cheek_middle_plan, depth: 19.6, both: true)
-  sketch slot_middle_plan on xz { gap_cut = rect(slot, 24, center: [-10, k_middle + 4]) }
+  cheeks_middle = cut(cheek_middle_plan, depth: 22.4, both: true)
+  sketch slot_middle_plan on xz { gap_cut = rect(slot, 24, center: [-11.5, k_middle + 4]) }
   slot_middle = cut(slot_middle_plan)
-  sketch pin_middle_plan on yz(-10) { bore = circle(d: 1.9, center: [0, k_middle]) }
-  pin_hole_middle = cut(pin_middle_plan, depth: 19.6, both: true)
+  sketch pin_middle_plan on yz(-11.5) { bore = circle(d: 1.9, center: [0, k_middle]) }
+  pin_hole_middle = cut(pin_middle_plan, depth: 22.4, both: true)
 
   // Ring knuckle.
-  sketch fork_ring_plan on xz { tine = rect(18.4, 19.5, center: [10, k_ring - 2.25], corner: 1) }
+  sketch fork_ring_plan on xz { tine = rect(21, 19.5, center: [11.5, k_ring - 2.25], corner: 1) }
   fork_ring = extrude(fork_ring_plan, 15, both: true)
-  sketch ledge_ring_plan on yz(10) { ridge = polygon([[7, k_ring - 22], [13.5, k_ring - 14], [13.5, k_ring - 4], [7, k_ring - 4]]) }
-  ledge_ring = extrude(ledge_ring_plan, 19.6, both: true)
-  sketch notch_ring_plan on xy(k_ring - 3) { nick = rect(5, 8, center: [10, 11]) }
+  sketch ledge_ring_plan on yz(11.5) { ridge = polygon([[7, k_ring - 22], [13.5, k_ring - 14], [13.5, k_ring - 4], [7, k_ring - 4]]) }
+  ledge_ring = extrude(ledge_ring_plan, 22.4, both: true)
+  sketch notch_ring_plan on xy(k_ring - 3) { nick = rect(5, 8, center: [11.5, 11]) }
   notch_ring = cut(notch_ring_plan, depth: 16)
-  sketch band_ring_plan on yz(10) { bore = circle(d: 1.9, center: [10.5, k_ring - 9]) }
+  sketch band_ring_plan on yz(11.5) { bore = circle(d: 1.9, center: [10.5, k_ring - 9]) }
   band_hole_ring = cut(band_ring_plan)
-  sketch cheek_ring_plan on yz(10) {
+  sketch cheek_ring_plan on yz(11.5) {
     above = polygon([[r + 1, k_ring], [0, k_ring], [-r - 0.3, k_ring - r - 0.3], [-r - 0.3, k_ring + r + 2], [r + 1, k_ring + r + 2]])
     round_end = circle(r: r, center: [0, k_ring])
     stop = rect(r + 2, 5.5, center: [r / 2 + 1, k_ring + 2.75])
     waste = above - round_end - stop
   }
-  cheeks_ring = cut(cheek_ring_plan, depth: 19.6, both: true)
-  sketch slot_ring_plan on xz { gap_cut = rect(slot, 24, center: [10, k_ring + 4]) }
+  cheeks_ring = cut(cheek_ring_plan, depth: 22.4, both: true)
+  sketch slot_ring_plan on xz { gap_cut = rect(slot, 24, center: [11.5, k_ring + 4]) }
   slot_ring = cut(slot_ring_plan)
-  sketch pin_ring_plan on yz(10) { bore = circle(d: 1.9, center: [0, k_ring]) }
-  pin_hole_ring = cut(pin_ring_plan, depth: 19.6, both: true)
+  sketch pin_ring_plan on yz(11.5) { bore = circle(d: 1.9, center: [0, k_ring]) }
+  pin_hole_ring = cut(pin_ring_plan, depth: 22.4, both: true)
 
   // Pinky knuckle.
-  sketch fork_pinky_plan on xz { tine = rect(18.4, 19.5, center: [30, k_pinky - 2.25], corner: 1) }
+  sketch fork_pinky_plan on xz { tine = rect(21, 19.5, center: [34.5, k_pinky - 2.25], corner: 1) }
   fork_pinky = extrude(fork_pinky_plan, 15, both: true)
-  sketch ledge_pinky_plan on yz(30) { ridge = polygon([[7, k_pinky - 22], [13.5, k_pinky - 14], [13.5, k_pinky - 4], [7, k_pinky - 4]]) }
-  ledge_pinky = extrude(ledge_pinky_plan, 19.6, both: true)
-  sketch notch_pinky_plan on xy(k_pinky - 3) { nick = rect(5, 8, center: [30, 11]) }
+  sketch ledge_pinky_plan on yz(34.5) { ridge = polygon([[7, k_pinky - 22], [13.5, k_pinky - 14], [13.5, k_pinky - 4], [7, k_pinky - 4]]) }
+  ledge_pinky = extrude(ledge_pinky_plan, 22.4, both: true)
+  sketch notch_pinky_plan on xy(k_pinky - 3) { nick = rect(5, 8, center: [34.5, 11]) }
   notch_pinky = cut(notch_pinky_plan, depth: 16)
-  sketch band_pinky_plan on yz(30) { bore = circle(d: 1.9, center: [10.5, k_pinky - 9]) }
+  sketch band_pinky_plan on yz(34.5) { bore = circle(d: 1.9, center: [10.5, k_pinky - 9]) }
   band_hole_pinky = cut(band_pinky_plan)
-  sketch cheek_pinky_plan on yz(30) {
+  sketch cheek_pinky_plan on yz(34.5) {
     above = polygon([[r + 1, k_pinky], [0, k_pinky], [-r - 0.3, k_pinky - r - 0.3], [-r - 0.3, k_pinky + r + 2], [r + 1, k_pinky + r + 2]])
     round_end = circle(r: r, center: [0, k_pinky])
     stop = rect(r + 2, 5.5, center: [r / 2 + 1, k_pinky + 2.75])
     waste = above - round_end - stop
   }
-  cheeks_pinky = cut(cheek_pinky_plan, depth: 19.6, both: true)
-  sketch slot_pinky_plan on xz { gap_cut = rect(slot, 24, center: [30, k_pinky + 4]) }
+  cheeks_pinky = cut(cheek_pinky_plan, depth: 22.4, both: true)
+  sketch slot_pinky_plan on xz { gap_cut = rect(slot, 24, center: [34.5, k_pinky + 4]) }
   slot_pinky = cut(slot_pinky_plan)
-  sketch pin_pinky_plan on yz(30) { bore = circle(d: 1.9, center: [0, k_pinky]) }
-  pin_hole_pinky = cut(pin_pinky_plan, depth: 19.6, both: true)
+  sketch pin_pinky_plan on yz(34.5) { bore = circle(d: 1.9, center: [0, k_pinky]) }
+  pin_hole_pinky = cut(pin_pinky_plan, depth: 22.4, both: true)
 
   // why: the arc hides the inner pin holes, so these let those two pins in from the side.
-  sketch access_middle_plan on yz(-30) { bore = circle(d: 1.9, center: [0, k_middle]) }
-  access_middle = cut(access_middle_plan, depth: 24, both: true)
-  sketch access_ring_plan on yz(30) { bore = circle(d: 1.9, center: [0, k_ring]) }
-  access_ring = cut(access_ring_plan, depth: 24, both: true)
+  sketch access_middle_plan on yz(-34.5) { bore = circle(d: 1.9, center: [0, k_middle]) }
+  access_middle = cut(access_middle_plan, depth: 28, both: true)
+  sketch access_ring_plan on yz(34.5) { bore = circle(d: 1.9, center: [0, k_ring]) }
+  access_ring = cut(access_ring_plan, depth: 28, both: true)
 
   // String channels slant inward to meet the servos below.
-  string_index = cut(along: [[-30, -4, k_index + 2], [-30, -4, k_index - 14], [-17, -4, 0], [-17, -4, -4]], d: 2.6, bend: 6)
-  string_middle = cut(along: [[-10, -4, k_middle + 2], [-10, -4, k_middle - 14], [-6, -4, 0], [-6, -4, -4]], d: 2.6, bend: 6)
-  string_ring = cut(along: [[10, -4, k_ring + 2], [10, -4, k_ring - 14], [6, -4, 0], [6, -4, -4]], d: 2.6, bend: 6)
-  string_pinky = cut(along: [[30, -4, k_pinky + 2], [30, -4, k_pinky - 14], [17, -4, 0], [17, -4, -4]], d: 2.6, bend: 6)
+  string_index = cut(along: [[-34.5, -4, k_index + 2], [-34.5, -4, k_index - 14], [-17, -4, 0], [-17, -4, -4]], d: 2.6, bend: 6)
+  string_middle = cut(along: [[-11.5, -4, k_middle + 2], [-11.5, -4, k_middle - 14], [-6, -4, 0], [-6, -4, -4]], d: 2.6, bend: 6)
+  string_ring = cut(along: [[11.5, -4, k_ring + 2], [11.5, -4, k_ring - 14], [6, -4, 0], [6, -4, -4]], d: 2.6, bend: 6)
+  string_pinky = cut(along: [[34.5, -4, k_pinky + 2], [34.5, -4, k_pinky - 14], [17, -4, 0], [17, -4, -4]], d: 2.6, bend: 6)
 
   // The thumb's line runs down through the thumb muscle into the forearm.
-  string_thumb = cut(along: [[-46, -11, 34], [-32, -11, 10], [-11, -11, 0], [-11, -11, -6]], d: 2.6, bend: 6)
+  string_thumb = cut(along: [[-52.5, -11, 34], [-32, -11, 10], [-11, -11, 0], [-11, -11, -6]], d: 2.6, bend: 6)
 
   // Two tabs that drop into the forearm box and take a cross pin.
   sketch tab_plan on xy { tabs = repeat(rect(8, 8), at: [[-24, 2], [24, 2]]) }
@@ -147,22 +147,22 @@ part "Palm" {
   tab_pins = cut(tab_pin_plan)
 
   // Thumb swivel servo drops in from the top; its ears screw down.
-  sketch thumb_window on xy(0.5) { body = rect(23.3, 12.8, center: [-55.55, 0]) }
+  sketch thumb_window on xy(0.5) { body = rect(23.3, 12.8, center: [-62.05, 0]) }
   servo_window = cut(thumb_window, depth: 20)
-  sketch ear_plan on xy(0.5) { holes = circle(d: 1.7, center: [-69.45, 0]) + circle(d: 1.7, center: [-41.65, 0]) }
+  sketch ear_plan on xy(0.5) { holes = circle(d: 1.7, center: [-75.95, 0]) + circle(d: 1.7, center: [-48.15, 0]) }
   ear_screws = cut(ear_plan, depth: 7)
-  sketch wire_plan on xz { slit = rect(6, 8, center: [-48, -18]) }
+  sketch wire_plan on xz { slit = rect(6, 8, center: [-54.5, -18]) }
   wire_exit = cut(wire_plan, depth: 8)
 
-  frame hinge_index = place(origin: [-30, 0, k_index], z: [1, 0, 0], x: [0, 1, 0])
-  frame hinge_middle = place(origin: [-10, 0, k_middle], z: [1, 0, 0], x: [0, 1, 0])
-  frame hinge_ring = place(origin: [10, 0, k_ring], z: [1, 0, 0], x: [0, 1, 0])
-  frame hinge_pinky = place(origin: [30, 0, k_pinky], z: [1, 0, 0], x: [0, 1, 0])
-  frame pin_index = place(origin: [-30, 0, k_index], z: [1, 0, 0], x: [0, 1, 0])
-  frame pin_middle = place(origin: [-10, 0, k_middle], z: [1, 0, 0], x: [0, 1, 0])
-  frame pin_ring = place(origin: [10, 0, k_ring], z: [1, 0, 0], x: [0, 1, 0])
-  frame pin_pinky = place(origin: [30, 0, k_pinky], z: [1, 0, 0], x: [0, 1, 0])
-  frame thumb_seat = place(origin: [-61, 0, 2.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame hinge_index = place(origin: [-34.5, 0, k_index], z: [1, 0, 0], x: [0, 1, 0])
+  frame hinge_middle = place(origin: [-11.5, 0, k_middle], z: [1, 0, 0], x: [0, 1, 0])
+  frame hinge_ring = place(origin: [11.5, 0, k_ring], z: [1, 0, 0], x: [0, 1, 0])
+  frame hinge_pinky = place(origin: [34.5, 0, k_pinky], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_index = place(origin: [-34.5, 0, k_index], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_middle = place(origin: [-11.5, 0, k_middle], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_ring = place(origin: [11.5, 0, k_ring], z: [1, 0, 0], x: [0, 1, 0])
+  frame pin_pinky = place(origin: [34.5, 0, k_pinky], z: [1, 0, 0], x: [0, 1, 0])
+  frame thumb_seat = place(origin: [-67.5, 0, 2.5], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Lies on its front face.
   frame print_bed = place(origin: [-20, -7.5, 30], z: [0, -1, 0], x: [1, 0, 0])
