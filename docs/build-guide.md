@@ -155,4 +155,5 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 - Start with closed angles of 80 and go up 10 at a time.
 - If a servo buzzes, switch off and back down 10.
 - Then set CALIBRATE = false and upload.
-
+- Swivel: rest is 90, closed is 145 (or 35 if it swings the wrong way).
+- Do not swing it further, or the thumb can snag the index finger.

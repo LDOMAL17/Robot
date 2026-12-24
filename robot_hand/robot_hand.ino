@@ -16,8 +16,10 @@ const int N = 6;
 //                           thumb   index   middle  ring    pinky   thumbRot
 const char* NAMES[N]       = {"thumb", "index", "middle", "ring", "pinky", "thumbRot"};
 const int SERVO_PINS[N]    = {13, 14, 16, 17, 18, 19};
-const float REST_ANGLE[N]  = {15, 15, 15, 15, 15, 15};  // relaxed, slightly bent
-const float CLOSED_ANGLE[N]= {80, 80, 80, 80, 80, 80};  // per finger; may be below REST if mirrored
+const float REST_ANGLE[N]  = {15, 15, 15, 15, 15, 90};  // relaxed; swivel 90 = thumb straight out
+const float CLOSED_ANGLE[N]= {80, 80, 80, 80, 80, 145}; // per finger; may be below REST if mirrored
+// Swivel: keep within 55 degrees of REST (145, or 35 if it swings the wrong
+// way). Further and the simulated thumb hooks the index finger.
 // Fingers trail slightly behind each other: more natural.
 const float LAG[N]         = {1.0, 1.0, 0.9, 0.8, 0.7, 1.0};
 
