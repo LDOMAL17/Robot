@@ -1,0 +1,69 @@
+partdown 2
+part "Forearm servo box" {
+  material "PLA"
+  color "#5b6066"
+  made by print(walls: 4, infill: 25)
+  or made by print(process: "SLS"), material "PA12"
+
+  param high_row: length = -24 in -26..-22 "Upper servo shafts"
+  param low_row: length = -54 in -58..-50 "Lower servo shafts"
+
+  let shaft_y = -4
+  let body_y = shaft_y + 5.45
+
+  sketch back_plan on xz { panel = rect(96, 74, center: [0, -37], corner: 5) }
+  back = extrude(back_plan, 4, down: true)
+  back_wall = move(back, by: [0, 23, 0])
+
+  // Deck under the palm.
+  sketch deck_plan on xy(-4) { floor_plate = rect(96, 33, center: [0, 7.5]) }
+  deck = extrude(deck_plan, 4)
+  sketch strings_plan on xy { holes = repeat(circle(d: 3), at: [[-17, -4], [-6, -4], [6, -4], [17, -4]]) }
+  string_holes = cut(strings_plan, depth: 5)
+  sketch tab_plan on xy { slots = repeat(rect(8.4, 8.4), at: [[-33, 2], [33, 2]]) }
+  tab_slots = cut(tab_plan, depth: 5)
+
+  // One wall per servo. The ears screw to its outer face.
+  sketch wall_index on yz(-28.6) { w = rect(41, 20, center: [3.5, high_row]) }
+  index_wall = extrude(wall_index, 3)
+  sketch wall_pinky on yz(25.6) { w = rect(41, 20, center: [3.5, high_row]) }
+  pinky_wall = extrude(wall_pinky, 3)
+  sketch wall_middle on yz(-17.6) { w = rect(41, 20, center: [3.5, low_row]) }
+  middle_wall = extrude(wall_middle, 3)
+  sketch wall_ring on yz(14.6) { w = rect(41, 20, center: [3.5, low_row]) }
+  ring_wall = extrude(wall_ring, 3)
+
+  sketch win_index on yz(-25.6) { body = rect(23.3, 12.8, center: [body_y, high_row]) }
+  window_index = cut(win_index, depth: 3)
+  sketch win_pinky on yz(28.6) { body = rect(23.3, 12.8, center: [body_y, high_row]) }
+  window_pinky = cut(win_pinky, depth: 3)
+  sketch win_middle on yz(-14.6) { body = rect(23.3, 12.8, center: [body_y, low_row]) }
+  window_middle = cut(win_middle, depth: 3)
+  sketch win_ring on yz(17.6) { body = rect(23.3, 12.8, center: [body_y, low_row]) }
+  window_ring = cut(win_ring, depth: 3)
+
+  sketch ears_index on yz(-25.6) { h = repeat(circle(d: 1.7), at: [[body_y - 13.9, high_row], [body_y + 13.9, high_row]]) }
+  screws_index = cut(ears_index, depth: 3)
+  sketch ears_pinky on yz(28.6) { h = repeat(circle(d: 1.7), at: [[body_y - 13.9, high_row], [body_y + 13.9, high_row]]) }
+  screws_pinky = cut(ears_pinky, depth: 3)
+  sketch ears_middle on yz(-14.6) { h = repeat(circle(d: 1.7), at: [[body_y - 13.9, low_row], [body_y + 13.9, low_row]]) }
+  screws_middle = cut(ears_middle, depth: 3)
+  sketch ears_ring on yz(17.6) { h = repeat(circle(d: 1.7), at: [[body_y - 13.9, low_row], [body_y + 13.9, low_row]]) }
+  screws_ring = cut(ears_ring, depth: 3)
+
+  // Zip tie or screw the box to a board through these.
+  sketch mount_plan on xz { holes = repeat(circle(d: 4.5), at: [[-40, -68], [40, -68], [-40, -12], [40, -12]]) }
+  mounts = cut(mount_plan)
+
+  // Cross pins hold the cover on.
+  sketch cover_pin_plan on yz { bores = repeat(circle(d: 1.9), at: [[25, -12], [25, -62]]) }
+  cover_pins = cut(cover_pin_plan)
+
+  frame index_seat = place(origin: [-28.6, shaft_y, high_row], z: [1, 0, 0], x: [0, 1, 0])
+  frame pinky_seat = place(origin: [28.6, shaft_y, high_row], z: [-1, 0, 0], x: [0, 1, 0])
+  frame middle_seat = place(origin: [-17.6, shaft_y, low_row], z: [1, 0, 0], x: [0, 1, 0])
+  frame ring_seat = place(origin: [17.6, shaft_y, low_row], z: [-1, 0, 0], x: [0, 1, 0])
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // Lies on its back panel.
+  frame print_bed = place(origin: [0, 28, -37], z: [0, 1, 0], x: [1, 0, 0])
+}

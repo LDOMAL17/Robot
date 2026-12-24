@@ -1,0 +1,11 @@
+partdown 2
+part "Filament pin" {
+  material "PLA"
+  color "#d9793f"
+  bought
+  designation "1.75 mm filament x {long} mm"
+  param long: length = 17 in 10..90 "Length"
+  sketch end_view on yz { rod = circle(d: 1.75) }
+  rod = extrude(end_view, long, both: true)
+  frame middle = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

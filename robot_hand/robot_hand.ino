@@ -1,0 +1,111 @@
+// Robot hand: ESP32 + 6 servos (5 fingers + thumb rotation).
+// Extends robot_finger.ino (pressure touch, eased relaxed motion).
+// Use esp32 board package 3.3.12 (4.0.0 breaks touchRead). Library: ESP32Servo.
+// NOT yet compiled or tested on hardware. Power servos from the 5V buck, not USB.
+//
+// STEP 1: CALIBRATE = true. Serial Monitor 115200, "Newline".
+//         Type "<servo 0-5> <angle>" (e.g. "1 60"). Note each servo's rest
+//         and closed angle, starting gentle and moving 10 at a time.
+//         Stop if a servo buzzes.
+// STEP 2: put the numbers in the tables, set CALIBRATE = false, upload.
+#include <ESP32Servo.h>
+
+const bool CALIBRATE = true;
+
+const int N = 6;
+//                           thumb   index   middle  ring    pinky   thumbRot
+const char* NAMES[N]       = {"thumb", "index", "middle", "ring", "pinky", "thumbRot"};
+const int SERVO_PINS[N]    = {13, 14, 16, 17, 18, 19};
+const float REST_ANGLE[N]  = {15, 15, 15, 15, 15, 15};  // relaxed, slightly bent
+const float CLOSED_ANGLE[N]= {80, 80, 80, 80, 80, 80};  // per finger; may be below REST if mirrored
+// Fingers trail slightly behind each other: more natural.
+const float LAG[N]         = {1.0, 1.0, 0.9, 0.8, 0.7, 1.0};
+
+const int GRIP_PIN = 4;    // press harder = curl further
+const int POINT_PIN = 27;  // touch = point (only the index stays open)
+const byte POINT_CLOSED = 0b111101;  // bit 0 = thumb ... bit 5 = thumbRot
+
+const float SENSITIVITY = 2;           // as in robot_finger.ino
+const float CURL_SPEED = 7, RELAX_SPEED = 4;
+const float TOUCH_START = 0.92;
+
+struct Pad {
+  int pin;
+  float smooth, loose, firm = 0.5;
+  void begin() { smooth = loose = max((int)touchRead(pin), 1); }
+  // 0 = not touched, 1 = firmest press. Same method as robot_finger.ino.
+  float read() {
+    float reading = max((int)touchRead(pin), 1);
+    smooth += (reading - smooth) * 0.3;
+    if (smooth > loose) loose += (smooth - loose) * 0.1;
+    else if (smooth > loose * TOUCH_START) loose += (smooth - loose) * 0.002;
+    firm = min(firm, smooth / loose);
+    float start = 1 / (loose * TOUCH_START), full = 1 / (loose * firm);
+    return constrain(SENSITIVITY * (1 / smooth - start) / (full - start), 0.0f, 1.0f);
+  }
+};
+
+Pad grip = {GRIP_PIN}, point = {POINT_PIN};
+Servo servos[N];
+float ease1[N], ease2[N], angle[N];
+unsigned long lastTime;
+
+void moveTo(int i, float degrees) {
+  servos[i].writeMicroseconds(500 + degrees / 180 * 1900);
+}
+
+void setup() {
+  Serial.begin(115200);
+  for (int t = 0; t < 4; t++) ESP32PWM::allocateTimer(t);
+  for (int i = 0; i < N; i++) {
+    ease1[i] = ease2[i] = angle[i] = REST_ANGLE[i];
+    servos[i].setPeriodHertz(50);
+    servos[i].attach(SERVO_PINS[i], 500, 2400);
+    moveTo(i, angle[i]);
+    delay(200);  // stagger so six servos don't jolt the supply together
+  }
+  if (CALIBRATE) {
+    Serial.println("Type '<servo 0-5> <angle 0-180>', e.g. 1 60");
+    for (int i = 0; i < N; i++) Serial.printf("  %d = %s\n", i, NAMES[i]);
+    return;
+  }
+  grip.begin();
+  point.begin();
+  lastTime = micros();
+}
+
+void loop() {
+  if (CALIBRATE) {
+    if (Serial.available()) {
+      int i = Serial.parseInt();
+      int a = Serial.parseInt();
+      while (Serial.available()) Serial.read();
+      if (i >= 0 && i < N && a >= 0 && a <= 180) {
+        moveTo(i, a);
+        Serial.printf("%s -> %d\n", NAMES[i], a);
+      } else {
+        Serial.println("Try: 1 60");
+      }
+    }
+    return;
+  }
+
+  float press = grip.read();
+  bool pointing = point.read() > 0.5;
+
+  unsigned long now = micros();
+  float seconds = (now - lastTime) / 1e6;
+  lastTime = now;
+
+  for (int i = 0; i < N; i++) {
+    float level = pointing ? ((POINT_CLOSED >> i) & 1) : press;
+    float target = REST_ANGLE[i] + (CLOSED_ANGLE[i] - REST_ANGLE[i]) * level;
+    float closing = (CLOSED_ANGLE[i] - REST_ANGLE[i]) * (target - angle[i]);
+    float k = 1 - exp(-(closing > 0 ? CURL_SPEED : RELAX_SPEED) * LAG[i] * seconds);
+    ease1[i] += (target - ease1[i]) * k;
+    ease2[i] += (ease1[i] - ease2[i]) * k;
+    angle[i] += (ease2[i] - angle[i]) * k;
+    moveTo(i, angle[i]);
+  }
+  delay(8);
+}

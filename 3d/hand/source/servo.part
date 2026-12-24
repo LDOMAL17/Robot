@@ -1,0 +1,21 @@
+partdown 2
+part "9g servo" {
+  // rough: usual SG90 sizes, which vary by a few tenths between makers.
+  mass 9 g
+  color "#3f7fc4"
+  bought
+  designation "SG90 9g micro servo"
+  // Origin: on the shaft, at the front of the ears. The shaft points along Z.
+  sketch body_plan on xy(-18.4) { outline = rect(22.7, 12.2, center: [5.45, 0], corner: 0.6) }
+  body = extrude(body_plan, 22.7)
+  sketch ear_plan on xy(-2.5) { outline = rect(32.2, 12.2, center: [5.45, 0], corner: 0.6) }
+  ears = extrude(ear_plan, 2.5)
+  sketch gear_plan on body.top { case = circle(d: 11.8) + circle(d: 5.5, center: [6.2, 0]) }
+  gear_case = extrude(gear_plan, 4)
+  sketch shaft_plan on gear_case.top { spline_shaft = circle(d: 4.6) }
+  shaft = extrude(shaft_plan, 3)
+  ear_holes = hole(ears.top, at: [[5.45 - 13.9, 0], [5.45 + 13.9, 0]], d: 2)
+  color shaft "#e8e4d8"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame drive = place(origin: [0, 0, 8.8], z: [0, 0, 1], x: [1, 0, 0])
+}

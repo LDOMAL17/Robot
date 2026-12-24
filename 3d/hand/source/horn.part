@@ -1,0 +1,18 @@
+partdown 2
+part "Servo horn" {
+  // rough: the one-armed horn from the servo's bag. The string ties to its outer hole.
+  mass 0.6 g
+  color "#e8e4d8"
+  bought
+  designation ""
+  param reach: length = 14 in 10..17 "Shaft to string hole"
+  sketch hub_plan on xy { outline = circle(d: 7) }
+  hub = extrude(hub_plan, 4)
+  sketch arm_plan on xy(2) { outline = slot(from: [0, 0], to: [reach + 1, 0], width: 5.8, end_width: 4) }
+  arm = extrude(arm_plan, 1.6)
+  string_hole = hole(arm.top, at: [[reach, 0], [reach - 3, 0], [reach - 6, 0]], d: 1)
+  sketch bore_plan on xy(3.1) { bore = circle(d: 4.6) }
+  socket = cut(bore_plan, depth: 3.1)
+  screw_hole = hole(hub.top, at: [0, 0], d: 2.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

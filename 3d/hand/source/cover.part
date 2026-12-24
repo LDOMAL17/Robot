@@ -1,0 +1,20 @@
+partdown 2
+part "Forearm cover" {
+  material "PLA"
+  color "#f1f0ec"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Rounded wrist shell that hides the four servos.
+  sketch shell_plan on xy {
+    outer = rect(101, 53, center: [0, 0.5], corner: [16, 16, 2, 2])
+    inner = rect(96.4, 60, center: [0, 6.4], corner: [13.5, 13.5, 0, 0])
+    wall = outer - inner
+  }
+  shell = extrude(shell_plan, 74, down: true)
+  sketch pin_plan on yz { bores = repeat(circle(d: 1.9), at: [[25, -12], [25, -62]]) }
+  pins = cut(pin_plan)
+
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

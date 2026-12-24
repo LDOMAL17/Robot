@@ -1,0 +1,90 @@
+partdown 2
+part "Middle finger piece" {
+  material "PLA"
+  color "#f1f0ec"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  param long: length = 22 in 18..42 "Hinge to hinge"
+  param width: length = 16.5 in 14..22 "Width"
+  param fold: angle = 90 in 45..90 "Fold at the lower hinge"
+  param next_fold: angle = 60 in 45..90 "Fold at the upper hinge"
+
+  // Shared by every joint, so the pieces fit each other.
+  let deep = 15
+  let r = deep / 2
+  let gap = 0.5
+  let tongue = 8
+  let slot = tongue + 0.6
+
+  // Rounded bar that everything else is carved from.
+  sketch bar_plan on xy(-r) { outline = rect(width, deep, corner: [6, 6, 2.5, 2.5]) }
+  bar = extrude(bar_plan, long + 2 * r)
+
+  // The tongue: round under the hinge, so it can turn in the slot below.
+  sketch tongue_plan on yz {
+    under = polygon([[r + 1, 0], [0, 0], [-r - 5, (r + 5) * tan(fold / 2)], [-r - 5, -r - 1], [r + 1, -r - 1]])
+    round_end = circle(r: r)
+    waste = under - round_end
+  }
+  tongue_shape = cut(tongue_plan)
+
+  // Shoulders beside the tongue. The palm side slopes to let the joint fold.
+  // The back is level: it rests on the piece below and stops the joint at straight.
+  sketch shoulder_plan on yz(width / 2 + 1) {
+    around = circle(r: r + gap)
+    below = polygon([[r + 2, 5.6], [0, 5.6], [0, 0], [-r - 5, (r + 5) * tan(fold / 2)], [-r - 5, -r - 2], [r + 2, -r - 2]])
+    waste = around + below
+  }
+  right_shoulder = cut(shoulder_plan, depth: width / 2 + 1 - tongue / 2)
+  left_shoulder = mirror(right_shoulder, across: yz)
+
+  // The filament pin turns freely in the tongue.
+  sketch pivot_plan on yz { bore = circle(d: 2.3) }
+  pivot = cut(pivot_plan)
+  frame hinge = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+
+  // Fork cheeks: round over the hinge, with a ledge at the back as the stop.
+  sketch cheek_plan on yz {
+    above = polygon([[r + 1, long], [0, long], [-r - 0.3, long - (r + 0.3) * tan(next_fold / 2)], [-r - 0.3, long + r + 2], [r + 1, long + r + 2]])
+    round_end = circle(r: r, center: [0, long])
+    ledge = rect(r + 2, 5.5, center: [r / 2 + 1, long + 2.75])
+    waste = above - round_end - ledge
+  }
+  cheek_shape = cut(cheek_plan)
+
+  // Slot for the next piece's tongue.
+  sketch slot_plan on yz {
+    round_floor = circle(r: r + gap, center: [0, long])
+    open_top = rect(deep + 4, r + 4, center: [0, long + (r + 4) / 2])
+    // Squares off the back, which would else end in a knife edge.
+    back_step = rect(4, 8, center: [7.6, long - 1.7])
+    waste = round_floor + open_top + back_step
+  }
+  fork_slot = cut(slot_plan, depth: slot, both: true)
+
+  // why: 1.9 grips a 1.75 filament pin, since printed holes come out small.
+  sketch pin_plan on yz { bore = circle(d: 1.9, center: [0, long]) }
+  pin_hole = cut(pin_plan)
+  sketch cap_plan on yz(width / 2) { ring = circle(d: 6, center: [0, long]) }
+  right_cap = cut(cap_plan, depth: 0.8)
+  left_cap = mirror(right_cap, across: yz)
+  frame next_hinge = place(origin: [0, 0, long], z: [1, 0, 0], x: [0, 1, 0])
+
+  // String path. It is an open groove at the hinge, so folding always pulls the right way.
+  sketch string_plan on xy(long + r + 1) { hole = circle(d: 2.2, center: [0, -4]) }
+  string_path = cut(string_plan, depth: long + 2 * r + 2)
+  sketch string_slot_plan on yz { open = rect(6, r + 7, center: [-5.8, -r / 2 + 3]) }
+  string_slot = cut(string_slot_plan, depth: 2.4, both: true)
+
+  // Groove down the back for the rubber band.
+  sketch band_plan on yz { open = rect(4, long + 40, center: [6.5, long / 2]) }
+  band_groove = cut(band_plan, depth: 5, both: true)
+
+  // The groove goes on round the tongue, so the band stays seated when the joint folds.
+  sketch band_wrap_plan on yz { wrap = rect(12, 9, center: [3.2, -4.5]) - circle(r: 4.8) }
+  band_wrap = cut(band_wrap_plan, depth: 5, both: true)
+
+  // Lies on its back, so the layers run along the finger and nothing needs supports.
+  frame print_bed = place(origin: [0, r, long / 2], z: [0, 1, 0], x: [1, 0, 0])
+}

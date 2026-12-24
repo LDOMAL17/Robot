@@ -1,0 +1,63 @@
+partdown 2
+part "Thumb tower" {
+  material "PLA"
+  color "#5b6066"
+  made by print(walls: 4, infill: 30)
+  or made by print(process: "SLS"), material "PA12"
+
+  // The working finger's base with the wide foot removed and 10 mm shorter.
+  param hinge_z: length = 46 in 46..56 "Knuckle height"
+
+  let r = 7.5
+  let gap = 0.5
+  let slot = 8.6
+  let shaft_y = -4
+  let shaft_z = 14
+  let body_y = shaft_y + 5.45
+
+  sketch tower_plan on yz { side = polygon([[-19, 0], [21, 0], [21, 31], [14.5, 40], [6, 40], [6, 38], [-9.5, 38], [-19, 29]]) }
+  tower = extrude(tower_plan, 23, both: true)
+  sketch fork_plan on xy(30) { outline = rect(19, 15, corner: [5, 5, 1, 1]) }
+  fork = extrude(fork_plan, hinge_z + r - 30)
+
+  sketch window_plan on xz { opening = rect(15, 34, center: [0, 17], corner: [0.5, 0.5, 5, 5]) }
+  window = cut(window_plan)
+
+  sketch cheek_plan on yz {
+    above = polygon([[r + 1, hinge_z], [0, hinge_z], [-r - 0.3, hinge_z - r - 0.3], [-r - 0.3, hinge_z + r + 2], [r + 1, hinge_z + r + 2]])
+    round_end = circle(r: r, center: [0, hinge_z])
+    ledge = rect(r + 2, 5.5, center: [r / 2 + 1, hinge_z + 2.75])
+    waste = above - round_end - ledge
+  }
+  cheek_shape = cut(cheek_plan)
+  sketch slot_plan on yz {
+    round_floor = circle(r: r + gap, center: [0, hinge_z])
+    open_top = rect(19, r + 4, center: [0, hinge_z + (r + 4) / 2])
+    back_step = rect(4, 8, center: [7.6, hinge_z - 1.7])
+    waste = round_floor + open_top + back_step
+  }
+  fork_slot = cut(slot_plan, depth: slot, both: true)
+  sketch pin_plan on yz { bore = circle(d: 1.9, center: [0, hinge_z]) }
+  pin_hole = cut(pin_plan)
+
+  sketch servo_plan on yz(-6) { body = rect(23.3, 12.8, center: [body_y, shaft_z]) }
+  servo_window = cut(servo_plan, depth: 7)
+  sketch ear_plan on yz(-6) { holes = circle(d: 1.7, center: [body_y - 13.9, shaft_z]) + circle(d: 1.7, center: [body_y + 13.9, shaft_z]) }
+  ear_screws = cut(ear_plan, depth: 7)
+  sketch driver_plan on yz(13) { access = circle(d: 9, center: [shaft_y, shaft_z]) }
+  driver_hole = cut(driver_plan, depth: 7)
+
+  sketch string_plan on xy(hinge_z) { hole = circle(d: 2.6, center: [0, -4]) }
+  string_path = cut(string_plan, depth: hinge_z - 33)
+
+  sketch band_plan on yz { notch = rect(14, 15, center: [11.5, hinge_z - 7.5]) }
+  band_notch = cut(band_plan, depth: 5, both: true)
+  sketch band_pin_plan on yz { bore = circle(d: 1.9, center: [10.5, hinge_z - 9]) }
+  band_pin_hole = cut(band_pin_plan)
+
+  frame next_hinge = place(origin: [0, 0, hinge_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame band_pin = place(origin: [0, 10.5, hinge_z - 9], z: [1, 0, 0], x: [0, 1, 0])
+  frame servo_seat = place(origin: [-11.5, shaft_y, shaft_z], z: [1, 0, 0], x: [0, 1, 0])
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
