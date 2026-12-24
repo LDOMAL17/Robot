@@ -11,7 +11,7 @@
 5 fingers + **thumb rotation** (swings the thumb across the palm). Wrist twist later with a stronger servo.
 
 ## Printed hand
-Print files are in `3d/hand/`: `hand-plate-1.3mf`, `hand-plate-2.3mf` and `hand-plate-3.3mf`. Use tree supports and a brim for the sculpted palm (plate 1), and an 8 mm brim on the finger pieces. About 320 g of PLA plus supports. CAD source is in `3d/hand/source/`.
+Print files are in `3d/hand/`: `hand-plate-1.3mf`, `hand-plate-2.3mf` and `hand-plate-3.3mf`. Use tree supports and a brim for the sculpted palm (plate 1), and an 8 mm brim on the finger pieces. About 320 g of PLA plus supports. CAD source is in `3d/hand/source/`. On an X1C, `hand-plates-2-3-x1c.3mf` holds plates 2 and 3 together (made with `tools/merge3mf.py`); turn on tree supports and use a 2.5 mm outer brim.
 
 ## Power
 - Battery 7.4 V 2S LiPo -> switch -> **5 V buck converter, >=5 A** -> servo rail. Set 5.0 V with a multimeter first.
