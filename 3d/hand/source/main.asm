@@ -1,6 +1,8 @@
 partdown 2
 assembly "Five-finger robot hand" {
   use palm = part("palm.part")
+  use thenar = part("thenar.part")
+  use heel = part("heel.part")
   use forearm = part("forearm.part")
 
   use index_low = part("proximal.part", long: 36, width: 18)
@@ -40,6 +42,8 @@ assembly "Five-finger robot hand" {
   use pinky_pin = part("pin.part", long: 18.4)
   use cover = part("cover.part")
 
+  joint thenar_on = fixed(palm.thenar_seat, thenar.back, same_way: true)
+  joint heel_on = fixed(palm.heel_seat, heel.back, same_way: true)
   joint box_on = fixed(palm.base, forearm.top, same_way: true)
 
   joint index_knuckle = revolute(palm.hinge_index, index_low.hinge, same_way: true, limit: 0..90 deg, at: 0 deg)
@@ -79,6 +83,6 @@ assembly "Five-finger robot hand" {
   joint pinky_pin_in = fixed(palm.pin_pinky, pinky_pin.middle, same_way: true)
   joint cover_on = fixed(forearm.top, cover.top, same_way: true)
 
-  pose fist = [index_knuckle: 75 deg, index_second: 85 deg, index_third: 50 deg, middle_knuckle: 75 deg, middle_second: 85 deg, middle_third: 50 deg, ring_knuckle: 75 deg, ring_second: 85 deg, ring_third: 50 deg, pinky_knuckle: 75 deg, pinky_second: 85 deg, pinky_third: 50 deg, thumb_turn: 80 deg, thumb_knuckle: 40 deg, thumb_end: 30 deg]
-  pose point = [middle_knuckle: 75 deg, middle_second: 85 deg, ring_knuckle: 75 deg, ring_second: 85 deg, pinky_knuckle: 75 deg, pinky_second: 85 deg, thumb_turn: 80 deg]
+  pose fist = [index_knuckle: 75 deg, index_second: 85 deg, index_third: 50 deg, middle_knuckle: 75 deg, middle_second: 85 deg, middle_third: 50 deg, ring_knuckle: 75 deg, ring_second: 85 deg, ring_third: 50 deg, pinky_knuckle: 75 deg, pinky_second: 85 deg, pinky_third: 50 deg, thumb_turn: 55 deg, thumb_knuckle: 40 deg, thumb_end: 30 deg]
+  pose point = [middle_knuckle: 75 deg, middle_second: 85 deg, ring_knuckle: 75 deg, ring_second: 85 deg, pinky_knuckle: 75 deg, pinky_second: 85 deg, thumb_turn: 55 deg]
 }

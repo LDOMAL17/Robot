@@ -11,7 +11,7 @@
 5 fingers + **thumb rotation** (swings the thumb across the palm). Wrist twist later with a stronger servo.
 
 ## Printed hand
-Print files are in `3d/hand/`: `hand-plate-1.3mf` (palm, servo box, thumb parts; supports on for the palm) and `hand-plate-2.3mf` (finger pieces and forearm cover; add an 8 mm brim). About 229 g of PLA plus supports. CAD source is in `3d/hand/source/`.
+Print files are in `3d/hand/`: `hand-plate-1.3mf` (palm, servo box, thumb parts, thumb pad; supports on for the palm) and `hand-plate-2.3mf` (finger pieces, pinky side pad and forearm cover; add an 8 mm brim). About 235 g of PLA plus supports. CAD source is in `3d/hand/source/`.
 
 ## Power
 - Battery 7.4 V 2S LiPo -> switch -> **5 V buck converter, >=5 A** -> servo rail. Set 5.0 V with a multimeter first.
@@ -76,82 +76,86 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 - BEFORE it goes in: fit and screw the horn, then turn it toward the back.
 - Slide it in from the side, then turn the horn up.
 
-### 6. Seat the palm on the box
+### 6. Glue on the two palm pads
+- Glue the wide pad at the base of the thumb and the narrow one on the pinky side.
+- Both go on the front, the side with the string grooves showing on the fingers.
+
+### 7. Seat the palm on the box
 - Push the two tabs through the slots in the deck.
 - Push a short piece of filament through each tab under the deck.
 
-### 7. Pin the middle and ring pieces first
+### 8. Pin the middle and ring pieces first
 - Band grooves face the back.
 - Cut four 18.4 mm lengths of filament.
 - Push one in through the small side hole of the neighbor's fork, then nudge it home with a spare bit.
 - Middle goes in from the index side, ring from the pinky side.
 
-### 8. Pin the index and pinky pieces
+### 9. Pin the index and pinky pieces
 - Push these two pins straight in from the outer edges.
 
-### 9. Build the index finger
+### 10. Build the index finger
 - Pin the middle piece, then the fingertip, with filament.
 - Each joint should flop forward and stop when straight.
 
-### 10. Build the middle finger
+### 11. Build the middle finger
 - Pin the middle piece, then the fingertip, with filament.
 - Each joint should flop forward and stop when straight.
 
-### 11. Build the ring finger
+### 12. Build the ring finger
 - Pin the middle piece, then the fingertip, with filament.
 - Each joint should flop forward and stop when straight.
 
-### 12. Build the pinky finger
+### 13. Build the pinky finger
 - Pin the middle piece, then the fingertip, with filament.
 - Each joint should flop forward and stop when straight.
 
-### 13. Fit the swivel servo
+### 14. Fit the swivel servo
 - Drop it into the thumb pod from the top, shaft toward the outside.
 - Run its wire out the back slot and screw the ears down.
 
-### 14. Glue the horn into the wedge
+### 15. Glue the horn into the wedge
 - Glue a one-arm horn into the pocket under the orange wedge.
 
-### 15. Screw the wedge on
+### 16. Screw the wedge on
 - With the swivel servo at rest, the thumb must lean straight out to the side.
 - Push the horn on, then screw it through the hole in the wedge.
 
-### 16. Glue the thumb tower on
+### 17. Glue the thumb tower on
 - Sit the tower flat on the sloped face, string side to the front.
 - Use superglue and let it set fully.
 
-### 17. Finish the thumb
+### 18. Finish the thumb
 - Fit the thumb servo and horn like your first finger.
 - Then pin on the thumb's two pieces.
 
-### 18. Hook the rubber bands
+### 19. Hook the rubber bands
 - One band per finger: loop it on the fingertip pin, lay it in the back groove.
 - Stretch it to the ledge on the back of the palm and pin it.
 - Each finger should spring straight.
 - The band pins go in from the side of the palm, one behind the next.
 
-### 19. String the fingers
+### 20. String the fingers
 - Feed each line from its horn up through the palm and out at the fingertip.
 - Horn up, finger straight: pull out the slack and tie it round a 4 mm filament scrap.
 
-### 20. Wire the power
+### 21. Wire the power
 - Battery, then 5 A fuse, then switch, then buck converter.
 - Set the output to 5.0 V with a multimeter BEFORE connecting any servo.
 - Servo red and brown wires go to screw terminals or Wago connectors, not through the breadboard.
 - Put the 1000 µF capacitor across 5 V and ground.
 
-### 21. Wire the signals
+### 22. Wire the signals
 - Orange wires: thumb 13, index 14, middle 16, ring 17, pinky 18, swivel 19.
 - Pads: GPIO 4 grip, GPIO 27 point.
 - Join the buck ground to an ESP32 GND pin.
 - Power the ESP32 from USB or the buck, never both.
 
-### 22. Close the forearm cover
+### 23. Close the forearm cover
 - Check that no line or wire is pinched and each horn swings freely.
 - Slide the cover on from the front.
 - Push a short piece of filament through each of its four side holes.
 
-### 23. Calibrate each finger
+### 24. Calibrate each finger
 - Start with closed angles of 80 and go up 10 at a time.
 - If a servo buzzes, switch off and back down 10.
 - Then set CALIBRATE = false and upload.

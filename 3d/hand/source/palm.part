@@ -18,7 +18,7 @@ part "Palm" {
 
   // One hand-shaped outline: heel of the thumb, curved outer edge, stepped knuckle line.
   sketch body_plan on xz {
-    outline = polygon([[-82, 0], [39, 0], [42.5, 20], [39, k_pinky - 9], [20, k_pinky - 9], [20, k_ring - 9], [0, k_ring - 9], [0, k_middle - 9], [-20, k_middle - 9], [-20, k_index - 9], [-39, k_index - 9], [-39, 38], [-43.5, 22], [-82, 22]], corner: [10, 8, 14, 2, 0, 0, 0, 0, 0, 0, 3, 8, 4, 5])
+    outline = polygon([[-82, 0], [37.5, 0], [43.5, 16], [42.5, 33], [39, k_pinky - 9], [20, k_pinky - 9], [20, k_ring - 9], [0, k_ring - 9], [0, k_middle - 9], [-20, k_middle - 9], [-20, k_index - 9], [-39, k_index - 9], [-39, 38], [-43.5, 22], [-82, 22]], corner: [10, 6, 12, 12, 2, 0, 0, 0, 0, 0, 0, 3, 8, 4, 5])
   }
   body = extrude(body_plan, 15, both: true)
   // Soft edges front and back.
@@ -143,6 +143,9 @@ part "Palm" {
   frame pin_ring = place(origin: [10, 0, k_ring], z: [1, 0, 0], x: [0, 1, 0])
   frame pin_pinky = place(origin: [30, 0, k_pinky], z: [1, 0, 0], x: [0, 1, 0])
   frame thumb_seat = place(origin: [-67, 0, 24.5], z: [0, 0, 1], x: [1, 0, 0])
+  // Where the two fleshy pads are glued on the front.
+  frame thenar_seat = place(origin: [-36, -7.5, 16], z: [0, -1, 0], x: [1, 0, 0])
+  frame heel_seat = place(origin: [31, -7.5, 17], z: [0, -1, 0], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   // Lies on its front face.
   frame print_bed = place(origin: [-20, -7.5, 30], z: [0, -1, 0], x: [1, 0, 0])

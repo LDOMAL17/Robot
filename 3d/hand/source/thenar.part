@@ -1,0 +1,15 @@
+partdown 2
+part "Thumb muscle pad" {
+  material "PLA"
+  color "#f1f0ec"
+  made by print(walls: 3, infill: 15)
+  or made by print(process: "SLS"), material "PA12"
+
+  // Soft domed pad, like the muscle under the skin. Prints flat, then glues on.
+  sketch plan on xy { shape = polygon([[-44, -14], [9, -14], [19, -3], [8, 20], [-5, 21], [-12, 5], [-44, 4]], corner: [8, 10, 11, 9, 5, 8, 7]) }
+  body = extrude(plan, 5)
+  soft = fillet(edges(body.end, body.sides), 4.2)
+
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}
