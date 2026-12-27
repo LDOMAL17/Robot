@@ -5,6 +5,7 @@ A 3D printed five-finger hand driven by an ESP32 and six 9g servos, grown from a
 | Folder | What is in it |
 |---|---|
 | `robot_hand/` | Arduino sketch for the full hand (not yet tested on hardware) |
+| `servo_calibrate/` | Set each servo to its rest position before assembly, one at a time on GPIO 13 |
 | `robot_finger/` | Arduino sketch for the single finger |
 | `3d/hand/` | Print plates for the hand, with CAD source in `source/` |
 | `3d/finger/` | Print file for the single finger |

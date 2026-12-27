@@ -47,10 +47,11 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 
 **Print one finger joint first.** Add an 8 mm brim to small parts and print finger pieces on their backs. Slow first layer, clean plate.
 
-### 1. Center all six servos
-- Flash robot_hand.ino with CALIBRATE = true.
-- Type the servo number and 90 for each one.
+### 1. Set all six servos to rest
+- Flash servo_calibrate.ino and plug one servo at a time into GPIO 13.
+- Type the servo's name. Fingers and thumb go to 15, swivel goes to 90.
 - Label each servo: thumb, index, middle, ring, pinky, swivel.
+- Keep the shaft there when you fit the horn (steps 2-6 and 15). "Pointing up" means up at rest.
 
 ### 2. Fit the index servo
 - Use the two pointed screws, outside the wall.
