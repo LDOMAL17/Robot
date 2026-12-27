@@ -15,7 +15,8 @@ const bool CALIBRATE = true;
 const int N = 6;
 //                           thumb   index   middle  ring    pinky   thumbRot
 const char* NAMES[N]       = {"thumb", "index", "middle", "ring", "pinky", "thumbRot"};
-const int SERVO_PINS[N]    = {13, 14, 16, 17, 18, 19};
+const int SERVO_PINS[N]    = {12, 14, 27, 26, 25, 33};
+// GPIO 12 is a boot pin: if upload or startup fails, unplug the thumb signal wire.
 const float REST_ANGLE[N]  = {15, 15, 15, 15, 15, 90};  // relaxed; swivel 90 = thumb straight out
 const float CLOSED_ANGLE[N]= {80, 80, 80, 80, 80, 145}; // per finger; may be below REST if mirrored
 // Swivel: keep within 55 degrees of REST (145, or 35 if it swings the wrong
@@ -24,7 +25,7 @@ const float CLOSED_ANGLE[N]= {80, 80, 80, 80, 80, 145}; // per finger; may be be
 const float LAG[N]         = {1.0, 1.0, 0.9, 0.8, 0.7, 1.0};
 
 const int GRIP_PIN = 4;    // press harder = curl further
-const int POINT_PIN = 27;  // touch = point (only the index stays open)
+const int POINT_PIN = 32;  // touch = point (only the index stays open)
 const byte POINT_CLOSED = 0b111101;  // bit 0 = thumb ... bit 5 = thumbRot
 
 const float SENSITIVITY = 2;           // as in robot_finger.ino
