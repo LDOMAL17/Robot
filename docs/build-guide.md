@@ -26,16 +26,16 @@ Print files are in `3d/hand/`: `hand-plate-1.3mf`, `hand-plate-2.3mf` and `hand-
 ## ESP32 pins
 | Part | GPIO |
 |---|---|
-| thumb | 13 |
+| thumb | 12 |
 | index | 14 |
-| middle | 16 |
-| ring | 17 |
-| pinky | 18 |
-| thumb rotation | 19 |
+| middle | 27 |
+| ring | 26 |
+| pinky | 25 |
+| thumb rotation | 33 |
 | grip pad (pressure) | 4 |
-| point pad | 27 |
+| point pad | 32 |
 
-Avoids boot pins (0, 2, 5, 12, 15) and flash pins (6-11).
+GPIO 12 is a boot pin: if upload or startup fails, unplug the thumb signal wire.
 
 ## Code: robot_hand.ino
 Per-finger open/closed/lag tables, serial calibration mode, eased motion, pressure grip, point gesture. Untested on hardware.
@@ -47,10 +47,11 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 
 **Print one finger joint first.** Add an 8 mm brim to small parts and print finger pieces on their backs. Slow first layer, clean plate.
 
-### 1. Center all six servos
-- Flash robot_hand.ino with CALIBRATE = true.
-- Type the servo number and 90 for each one.
+### 1. Set all six servos to rest
+- Flash servo_calibrate.ino and plug one servo at a time into GPIO 13.
+- Type the servo's name. Fingers and thumb go to 15, swivel goes to 90.
 - Label each servo: thumb, index, middle, ring, pinky, swivel.
+- Keep the shaft there when you fit the horn (steps 2-6 and 15). "Pointing up" means up at rest.
 
 ### 2. Fit the index servo
 - Use the two pointed screws, outside the wall.
@@ -147,8 +148,8 @@ Nothing here has been printed or tested yet. Have an adult or another qualified 
 - Put the 1000 µF capacitor across 5 V and ground.
 
 ### 22. Wire the signals
-- Orange wires: thumb 13, index 14, middle 16, ring 17, pinky 18, swivel 19.
-- Pads: GPIO 4 grip, GPIO 27 point.
+- Orange wires: thumb 12, index 14, middle 27, ring 26, pinky 25, swivel 33.
+- Pads: GPIO 4 grip, GPIO 32 point.
 - Join the buck ground to an ESP32 GND pin.
 - Power the ESP32 from USB or the buck, never both.
 

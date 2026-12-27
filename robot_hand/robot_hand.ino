@@ -15,7 +15,8 @@ const bool CALIBRATE = true;
 const int N = 6;
 //                           thumb   index   middle  ring    pinky   thumbRot
 const char* NAMES[N]       = {"thumb", "index", "middle", "ring", "pinky", "thumbRot"};
-const int SERVO_PINS[N]    = {13, 14, 16, 17, 18, 19};
+const int SERVO_PINS[N]    = {12, 14, 27, 26, 25, 33};
+// GPIO 12 is a boot pin: if upload or startup fails, unplug the thumb signal wire.
 const float REST_ANGLE[N]  = {15, 15, 15, 15, 15, 90};  // relaxed; swivel 90 = thumb straight out
 const float CLOSED_ANGLE[N]= {80, 80, 80, 80, 80, 145}; // per finger; may be below REST if mirrored
 // Swivel: keep within 55 degrees of REST (145, or 35 if it swings the wrong
@@ -24,7 +25,7 @@ const float CLOSED_ANGLE[N]= {80, 80, 80, 80, 80, 145}; // per finger; may be be
 const float LAG[N]         = {1.0, 1.0, 0.9, 0.8, 0.7, 1.0};
 
 const int GRIP_PIN = 4;    // press harder = curl further
-const int POINT_PIN = 27;  // touch = point (only the index stays open)
+const int POINT_PIN = 32;  // touch = point (only the index stays open)
 const byte POINT_CLOSED = 0b111101;  // bit 0 = thumb ... bit 5 = thumbRot
 
 const float SENSITIVITY = 2;           // as in robot_finger.ino
@@ -56,17 +57,41 @@ void moveTo(int i, float degrees) {
   servos[i].writeMicroseconds(500 + degrees / 180 * 1900);
 }
 
+// Calibration ramps 1 degree per 60 ms: a sudden jump can drop the USB link.
+// A servo is attached only once commanded; its first move goes to REST first.
+void rampTo(int i, int target) {
+  if (!servos[i].attached()) {
+    servos[i].setPeriodHertz(50);
+    servos[i].attach(SERVO_PINS[i], 500, 2400);
+    angle[i] = REST_ANGLE[i];
+    moveTo(i, angle[i]);
+    delay(500);
+  }
+  while (angle[i] != target) {
+    angle[i] += target > angle[i] ? 1 : -1;
+    moveTo(i, angle[i]);
+    delay(60);
+  }
+}
+
+// Tells a board reset (low uptime, 9 = brownout) from a dropped USB link.
+void printStatus() {
+  Serial.printf("up %lu ms, reset reason %d\n", millis(), (int)esp_reset_reason());
+}
+
 void setup() {
   Serial.begin(115200);
   for (int t = 0; t < 4; t++) ESP32PWM::allocateTimer(t);
   for (int i = 0; i < N; i++) {
     ease1[i] = ease2[i] = angle[i] = REST_ANGLE[i];
+    if (CALIBRATE) continue;
     servos[i].setPeriodHertz(50);
     servos[i].attach(SERVO_PINS[i], 500, 2400);
     moveTo(i, angle[i]);
     delay(200);  // stagger so six servos don't jolt the supply together
   }
   if (CALIBRATE) {
+    printStatus();
     Serial.println("Type '<servo 0-5> <angle 0-180>', e.g. 1 60");
     for (int i = 0; i < N; i++) Serial.printf("  %d = %s\n", i, NAMES[i]);
     return;
@@ -79,14 +104,17 @@ void setup() {
 void loop() {
   if (CALIBRATE) {
     if (Serial.available()) {
-      int i = Serial.parseInt();
-      int a = Serial.parseInt();
-      while (Serial.available()) Serial.read();
-      if (i >= 0 && i < N && a >= 0 && a <= 180) {
-        moveTo(i, a);
+      // Exactly two numbers, or nothing moves: line noise must not become "0 0".
+      String line = Serial.readStringUntil('\n');
+      int i, a;
+      char extra;
+      bool ok = sscanf(line.c_str(), "%d %d %c", &i, &a, &extra) == 2;
+      if (ok && i >= 0 && i < N && a >= 0 && a <= 180) {
+        rampTo(i, a);
         Serial.printf("%s -> %d\n", NAMES[i], a);
       } else {
         Serial.println("Try: 1 60");
+        printStatus();
       }
     }
     return;
